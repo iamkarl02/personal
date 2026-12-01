@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creador HTML — Carlos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body class="project-body p-creador">
+<div class="top">
+  <span class="mono">01 / 01</span>
+  <a class="mono" href="../proyectos.html" target="_top">Volver a proyectos ↗</a>
+</div>
+<main>
+  <p class="mono">Herramienta · 2026</p>
+  <h1>Creador HTML</h1>
+  <p class="lead">Pega tu código, ponle nombre y descárgalo como archivo .html. Todo ocurre en tu navegador: nada se sube a ningún sitio.</p>
+
+  <div class="creator-panel creator" data-creator>
+    <div class="field">
+      <label for="fileName">Nombre del archivo</label>
+      <input class="input" id="fileName" data-name type="text" value="mi-pagina" autocomplete="off" spellcheck="false">
+    </div>
+
+    <div class="field">
+      <label for="code">Código HTML</label>
+      <textarea class="textarea" id="code" data-code spellcheck="false">&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Mi página&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hola&lt;/h1&gt;
+  &lt;p&gt;Edita este código y descárgalo.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+    </div>
+
+    <p class="status" data-status aria-live="polite"></p>
+
+    <div class="creator-actions">
+      <button class="btn btn-primary" type="button" data-download>Descargar HTML</button>
+      <button class="btn btn-ghost" type="button" data-copy>Copiar código</button>
+      <button class="btn btn-quiet" type="button" data-clear>Limpiar código</button>
+    </div>
+
+    <p class="creator-hint">Si dejas el código vacío, se descarga una plantilla mínima lista para usar. El nombre se guarda con extensión .html.</p>
+  </div>
+
+  <a class="back" href="../proyectos.html" target="_top">← Volver a proyectos</a>
+</main>
+<footer class="foot"><div class="foot-inner">© 2026 Carlos · Diseño de producto</div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>
