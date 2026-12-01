@@ -536,6 +536,12 @@
   }
   .overlay-bottom .overlay-bar{height:auto}
   .menu-btn,.overlay-close{min-width:106px;justify-content:center}
+
+  /* pie pegado al fondo en páginas cortas */
+  html{height:100%}
+  body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+  main{flex:1 0 auto;width:100%}
+  .foot{margin-top:auto}
 </style>
 </head>
 <body>
