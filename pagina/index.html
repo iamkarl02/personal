@@ -530,6 +530,17 @@
     .modal-bar{padding:8px 10px 8px 14px}
     .modal-ext{display:none}
   }
+
+  /* pie pegado al fondo en páginas cortas */
+  html{height:100%}
+  body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+  main{flex:1 0 auto;width:100%}
+  .foot{margin-top:auto}
+
+  /* pie pegado abajo aunque la página sea corta */
+  body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+  main{flex:1 0 auto}
+  .contact-strip,.foot{flex:0 0 auto}
 </style>
 </head>
 <body>
@@ -598,13 +609,14 @@
     </svg>
   </div>
 
+</main>
+
   <section class="contact-strip">
     <div class="wrap">
       <p class="mono">Contacto</p>
       <a class="strip-link" href="contacto.html">Hablemos <span aria-hidden="true">↗</span></a>
     </div>
   </section>
-</main>
 
 <footer class="foot">
   <div class="wrap foot-inner">
