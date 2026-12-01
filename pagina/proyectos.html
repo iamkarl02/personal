@@ -602,6 +602,57 @@
     .modal-bar{padding:8px 10px 8px 14px}
     .modal-ext{display:none}
   }
+
+  /* previsualización a pantalla completa */
+  .modal{padding:0}
+  .modal-panel{
+    width:100%;height:100%;max-width:none;border-radius:0;border:0;
+    background:var(--paper);box-shadow:none;
+    transform:translateY(14px);
+  }
+  .modal.is-open .modal-panel{transform:none}
+  .modal-bar{
+    background:linear-gradient(180deg,rgba(255,255,255,.66),rgba(237,233,224,.5));
+    -webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+    border-bottom:1px solid rgba(20,19,16,.12);
+    padding:9px clamp(12px,3vw,22px);
+    position:relative;z-index:2;
+  }
+  .modal-title{max-width:60%;}
+  .modal-close{min-height:40px}
+  @media (max-width:700px){
+    .modal-bar{padding:8px 12px}
+    .modal-close{padding:0 14px}
+  }
+
+  /* móvil: lista compacta de proyectos */
+  @media (max-width:759px){
+    .mosaic{display:block;border-top:1px solid var(--line)}
+    .tile{display:block;border-bottom:1px solid var(--line)}
+    .tile-link{
+      display:flex;align-items:center;gap:13px;
+      padding:9px 2px;border-radius:0;border:0;transform:none!important;
+      background:none!important;box-shadow:none!important;
+    }
+    .tile-link::after{
+      content:"↗";font-size:12px;color:var(--muted);margin-left:2px;
+      transition:transform .25s var(--ease),color .25s var(--ease);
+    }
+    .tile-link:active{background:rgba(20,19,16,.04)!important}
+    .tile-art{
+      width:58px;height:58px;flex:none;aspect-ratio:auto;
+      border-radius:9px;
+    }
+    .tile-art::after{display:none}
+    .tile-mark{font-size:1.4rem}
+    .tile-num,.tile-cta{display:none}
+    .tile-info{
+      flex:1;min-width:0;padding:0;gap:2px;
+      flex-direction:column;align-items:flex-start;
+    }
+    .tile-info h2{font-size:1rem;letter-spacing:-.01em}
+    .tile-info p{font-size:9px;text-align:left;letter-spacing:.08em}
+  }
 </style>
 </head>
 <body>
@@ -784,7 +835,6 @@
     <div class="modal-bar">
       <span class="modal-title" id="modalTitle">Proyecto</span>
       <div class="modal-actions">
-        <a class="modal-ext" id="modalExt" href="#" target="_blank" rel="noopener">Abrir ↗</a>
         <button class="modal-close" id="modalClose" type="button">Cerrar ✕</button>
       </div>
     </div>
@@ -987,7 +1037,6 @@
   var panel = document.getElementById('modalPanel');
   var frame = document.getElementById('modalFrame');
   var titleEl = document.getElementById('modalTitle');
-  var ext = document.getElementById('modalExt');
   var closeBtn = document.getElementById('modalClose');
   var openers = document.querySelectorAll('.tile-link');
   var lastFocus = null;
@@ -995,7 +1044,6 @@
   function open(url, name){
     lastFocus = document.activeElement;
     titleEl.textContent = name;
-    ext.href = url;
     panel.classList.remove('is-loaded');
     frame.src = url;
     modal.classList.add('is-open');
